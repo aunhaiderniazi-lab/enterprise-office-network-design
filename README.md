@@ -42,13 +42,13 @@ No `SmallOfficeNetwork.pkt`, `son.png`, full access-switch configs, server confi
 ## Requirements + recreate
 
 - **Cisco Packet Tracer** (version not pinned) or compatible Cisco IOS routers/switches + back-to-back serial links
-- Replace every `REPLACE_WITH_STRONG_*` placeholder: `REPLACE_WITH_STRONG_ENABLE_SECRET`, `REPLACE_WITH_STRONG_ADMIN_SECRET`; unique strong secrets
+- Replace every `REPLACE_WITH_STRONG_*` placeholder: `REPLACE_WITH_STRONG_ENABLE_SECRET`, `REPLACE_WITH_STRONG_ADMIN_SECRET`; `secret 9` expects **Type 9 scrypt hashes**, not plaintext; unique strong secrets
 - Create Main-Router, Router-1, Chairman-SW + access switches; add server at `192.168.10.2`, Guest AP, PCs
 - Connect Main `Serial0/0/0` ↔ Router-1 `Serial0/0/0` `10.0.0.0/30`; Main `Serial0/0/1` ↔ Router-1 `Serial0/0/1` `10.0.0.4/30`
 - Addresses: Main `10.0.0.1`, Router-1 `10.0.0.2`, Main `10.0.0.5`, Router-1 `10.0.0.6`; identify DCE + apply `clock rate` only on DCE; intended topology names Main-Router DCE
 - Connect Main `GigabitEthernet0/0` → Computer-Dept `192.168.3.0/24`; Main `GigabitEthernet0/1` → Server-Room + `192.168.10.2`; Router-1 `GigabitEthernet0/0` → IT `192.168.2.0/24`
 - Connect Router-1 `GigabitEthernet0/1` trunk → `Chairman-SW FastEthernet0/1`, VLANs `40,99`; `FastEthernet0/2-3` → VLAN40 PCs; `FastEthernet0/4` → Guest AP VLAN99
-- Server in `192.168.10.0/24`, gateway `192.168.10.1`, address `192.168.10.2`; matching access + DHCP pools `192.168.3.x`, `192.168.2.x`, `192.168.1.x`, `192.168.99.x`, `192.168.10.x`, routers + DNS; DNS `intranet.office.local` → `192.168.10.2`; intranet web on `192.168.10.2`
+- Server in `192.168.10.0/24`, gateway `192.168.10.1`, address `192.168.10.2`; matching access + DHCP pools `192.168.3.100-199`, `192.168.2.100-199`, `192.168.1.100-199`, `192.168.99.100-199`; matching subnets + router gateways + DNS `192.168.10.2`; exclude `.1` routers + `192.168.10.2` + other reserved addresses; Chairman gateway `192.168.1.1`, Guest gateway `192.168.99.1`, Computer gateway `192.168.3.1`, IT gateway `192.168.2.1`; DNS `intranet.office.local` → `192.168.10.2`; intranet web on `192.168.10.2`
 - Apply configs in Privileged EXEC; generate keys per device; `write memory`; reload + verify
 
 ## How to check it
@@ -62,7 +62,23 @@ No `SmallOfficeNetwork.pkt`, `son.png`, full access-switch configs, server confi
 4. From Guest `192.168.99.x`, verify ping to `192.168.1.2` fails + intranet `http://intranet.office.local` loads; verify Guest DHCP `192.168.99.x`, gateway `192.168.99.1`, DNS `192.168.10.2`.
 5. `Chairman-SW`: `show port-security`, `show vlan brief`, `show interfaces trunk`; `Router-1`: `show access-lists`, `show ip interface`, `show ip ospf interface`.
 
-**Verification status:** static repo/config review only; Cisco Packet Tracer / IOS was not installed, no `.pkt` is present, no OSPF/DHCP/DNS/ACL/SSH/port-security runtime test was run. Uncommitted full-topology details cannot be verified.
+## Static regression checks
+
+Dependency-free checks for confirmed + core invariants; **not Cisco runtime tests**. From repository root:
+
+```powershell
+python tests\test_static_design.py -v
+```
+
+```bat
+python tests\test_static_design.py -v
+```
+
+```bash
+python3 tests/test_static_design.py -v
+```
+
+**Verification status:** repo/config static review + regression tests; Cisco Packet Tracer / IOS was not installed, no `.pkt` is present, no OSPF/DHCP/DNS/ACL/SSH/port-security runtime test was run. Uncommitted full-topology details cannot be verified.
 
 ## License
 
