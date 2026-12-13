@@ -39,6 +39,12 @@ A small office network design for **Cisco Packet Tracer**. This repository conta
 
 No `SmallOfficeNetwork.pkt`, `son.png`, full access-switch configs, server configs, secrets, or test output are committed.
 
+## Get the files
+
+```bash
+git clone https://github.com/aunhaiderniazi-lab/enterprise-office-network-design.git
+```
+
 ## Requirements + recreate
 
 - **Cisco Packet Tracer** (version not pinned) or compatible Cisco IOS routers/switches + back-to-back serial links
