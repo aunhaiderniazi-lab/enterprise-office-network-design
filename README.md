@@ -5,6 +5,8 @@ A small office network design for **Cisco Packet Tracer**. This repository conta
 **Author:** Aun Haider Niazi
 **Program:** BS Information Engineering Technology, Foundation University Islamabad (FUSST)
 
+![Static configuration checks passing](docs/screenshot.png)
+
 ## What it includes
 
 - **OSPF** dynamic routing, single area, over two serial WAN links with primary cost `10` + backup cost `100`
